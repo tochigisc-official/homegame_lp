@@ -514,7 +514,12 @@ if(location.hostname.endsWith('github.io')){
   .img-lb .lb-x{position:absolute;top:14px;right:16px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:22px;line-height:40px;text-align:center;cursor:pointer}
   @media(min-width:681px){.sw{display:none}.ptbl{font-size:15px}.ptbl th,.ptbl td{padding:9px 10px}}
   section[id],#top{scroll-margin-top:58px}
-[data-lz]:not(.lzon){background-image:none!important}</style>
+[data-lz]:not(.lzon){background-image:none!important}
+  /* 提出フォームで入力された改行をイベント・特別企画の本文に反映 */
+  #event .rail .card .meta{white-space:pre-wrap}
+  #event .ev-desc{white-space:pre-wrap}
+  .special .sp-body > p:not(.sp-lead){white-space:pre-wrap}
+</style>
 </head>
 <body>
 
@@ -546,6 +551,36 @@ if(location.hostname.endsWith('github.io')){
     <li><a href="#access"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6.5 2.5h11A2.5 2.5 0 0 1 20 5v10a2.5 2.5 0 0 1-2.5 2.5h-.3l1.3 3h-2.3l-1.3-3H9.1l-1.3 3H5.5l1.3-3h-.3A2.5 2.5 0 0 1 4 15V5a2.5 2.5 0 0 1 2.5-2.5zM6.2 5.6v4.6h11.6V5.6z"/></svg>アクセス</a></li>
     <li><a href="#ticket"><svg viewBox="0 0 24 24"><path d="M3 7.6A2.6 2.6 0 0 1 5.6 5h12.8A2.6 2.6 0 0 1 21 7.6v1.3a3.2 3.2 0 0 0 0 6.2v1.3a2.6 2.6 0 0 1-2.6 2.6H5.6A2.6 2.6 0 0 1 3 16.4v-1.3a3.2 3.2 0 0 0 0-6.2z"/><path d="M15.3 6.2v11.6" fill="none" stroke="#10233f" stroke-width="1.7" stroke-dasharray="2.2 2.2"/></svg>チケット</a></li>
   </ul></nav>
+<style>
+.matchnav{max-width:680px;margin:0 auto;padding:11px 16px 13px;display:none;align-items:center;gap:12px;box-sizing:border-box}
+.matchnav.on{display:flex}
+.matchnav a{color:#004D9F;text-decoration:none;font-weight:900;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:49%;display:inline-flex;align-items:center;gap:6px}
+.matchnav a.next{margin-left:auto}
+.matchnav .ar{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.matchnav a:active{opacity:.55}
+</style>
+<nav class="matchnav" id="matchnav" aria-label="前後の試合"></nav>
+<script>(function(){
+/* 前後の試合ナビ（テキスト1行・上部にさりげなく）。相手名はJリーグ短縮表示名。矢印は太いSVGシェブロン。
+   リンク・公開チェックは「../日付/」相対。自分の日付はURLのフォルダ名から取得。未公開はHEADで404→スキップ。 */
+var S=[{"d":"20260809","o":"金沢"},{"d":"20260822","o":"北九州"},{"d":"20260905","o":"高知"},{"d":"20260909","o":"山形"},{"d":"20260926","o":"松本"},{"d":"20261011","o":"山口"},{"d":"20261021","o":"滋賀"},{"d":"20261031","o":"愛媛"},{"d":"20261103","o":"福島"},{"d":"20261115","o":"奈良"},{"d":"20261129","o":"相模原"},{"d":"20261213","o":"岐阜"},{"d":"20270221","o":"鳥取"},{"d":"20270306","o":"琉球"},{"d":"20270307","o":"琉球"},{"d":"20270317","o":"讃岐"},{"d":"20270328","o":"FC大阪"},{"d":"20270411","o":"熊本"},{"d":"20270425","o":"長野"},{"d":"20270504","o":"鹿児島"},{"d":"20270516","o":"群馬"}];
+var me=(/(\d{8})/.exec(location.pathname)||[])[1];
+if(!me)return;
+var nav=document.getElementById("matchnav");
+var pas=S.filter(function(x){return x.d<me;}).sort(function(a,b){return a.d<b.d?1:-1;});
+var fut=S.filter(function(x){return x.d>me;}).sort(function(a,b){return a.d<b.d?-1:1;});
+function md(d){return (+d.slice(4,6))+"/"+(+d.slice(6,8));}
+var L='<svg class="ar" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
+var R='<svg class="ar" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+function probe(list,cb){(function go(i){if(i>=list.length)return cb(null);
+  fetch("../"+list[i].d+"/",{method:"HEAD"}).then(function(r){r.ok?cb(list[i]):go(i+1);}).catch(function(){go(i+1);});})(0);}
+probe(pas,function(p){probe(fut,function(n){
+  var h="";
+  if(p)h+='<a class="prev" href="../'+p.d+'/">'+L+md(p.d)+" "+p.o+'戦</a>';
+  if(n)h+='<a class="next" href="../'+n.d+'/">'+md(n.d)+" "+n.o+'戦'+R+'</a>';
+  if(h){nav.innerHTML=h;nav.classList.add("on");}
+});});
+})();</script>
 
   <!-- 見どころ -->
   <div class="preview" style="display:none">
@@ -557,13 +592,13 @@ if(location.hostname.endsWith('github.io')){
   </div>
 
   <!-- スペシャルイベント -->
-  <section class="special band-white"><div class="head"><span class="hicon"><svg viewBox="0 0 24 24"><path d="M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 8l2-4h12l2 4"/><path d="M9 12h6"/></svg></span><span class="disp">SPECIAL EVENT</span><h2><span class="mk">スペシャルイベント</span></h2></div><div class="sp-stack"><div class="sp-card"><div class="sp-photo np" data-lz style="background-image:url(assets/img/spSub11.webp)"></div><div class="sp-body"><h3 class="sp-h">ＪＡ全農とちぎブース　先着500名様にいちごをプレゼント！</h3><p>いちごの季節がやってきました！
+  <section class="special band-white"><div class="head"><span class="hicon"><svg viewBox="0 0 24 24"><path d="M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 8l2-4h12l2 4"/><path d="M9 12h6"/></svg></span><span class="disp">SPECIAL EVENT</span><h2><span class="mk">スペシャルイベント</span></h2></div><div class="sp-stack"><div class="sp-card"><div class="sp-photo np" data-lz style="background-image:url(assets/img/spSub11.webp)"></div><div class="sp-body"><h3 class="sp-h">ＪＡ全農とちぎブース<br>先着500名様にいちごをプレゼント！</h3><p>いちごの季節がやってきました！
 当日、ＪＡ全農とちぎブースにお越しいただいた方、先着500名様に「とちあいか」をプレゼントいたします！（※1）
 さらに、いちごが当たる「ハーフタイム抽選会」の抽選券配布（※2）や、お子様向けのイベントも実施します。
 また、ブースには栃木ＳＣ ＯＢの黒崎隼人さんも登場！(※3)
 ぜひＪＡ全農とちぎブースへお立ち寄りください！</p><div class="sp-terms"><div><b>時間</b>： 11:00～14:00</div><div><b>場所</b>： アプローチデッキ ＪＡ全農とちぎブース</div><div>※1　いちごはなくなり次第、配布終了となります。</div><div>※2　抽選券にも数に限りがございます。なくなり次第、配布終了となります。</div><div>※3　黒崎さんは時間帯により、屋内イベントに参加のためブース不在の場合もございます。</div></div></div></div><div class="sp-card"><div class="sp-photo np" data-lz style="background-image:url(assets/img/spSub9.webp)"></div><div class="sp-body"><h3 class="sp-h">「CLUB.Tデー」開催！</h3><p class="sp-lead">いつもの応援に特別なクリスマスを。</p><p>日頃より栃木ＳＣを支えてくださるCLUB.T会員の皆様へ、感謝を込めたクリスマスイベントを開催！
 
-豪華景品が当たる大抽選会や、定員を拡大した選手サイン会など、会員の皆様にお楽しみいただける特別企画を準備しています。</p><div class="sp-terms"><div>詳細は追ってお知らせいたします。</div></div></div></div></div></section>
+豪華景品が当たる大抽選会や、定員を拡大した選手サイン会など、会員の皆様にお楽しみいただける特別企画を準備しています。</p><div class="sp-terms"><div><b>時間</b>： 10:30～14:00</div><div><b>場所</b>： アプローチデッキ CLUB.Tデーブース</div><div><b>対象</b>：CLUB.T会員</div><div>※抽選会は景品がなくなり次第、終了となります。</div></div><a class="sp-link" href="https://www.tochigisc.jp/news/2076" target="_blank" rel="noopener">詳細はこちら ›</a></div></div></div></section>
 
   <div class="sec-div" aria-hidden="true"></div>
     <!-- イベント -->
@@ -571,11 +606,12 @@ if(location.hostname.endsWith('github.io')){
     <div class="head"><span class="hicon"><svg viewBox="0 0 24 24"><path d="M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 8l2-4h12l2 4"/><path d="M9 12h6"/></svg></span><span class="disp">EVENT</span><h2><span class="mk">イベント</span></h2></div>
     
     <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="rail"><div class="card"><div class="ph lb-img" data-lz style="background-image:url(assets/img/evSub12.webp);background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#fff"></div><div class="cb"><h4>小学生以下限定イベント！いちごのグッズを身に着けて来場しよう！</h4><div class="meta">◼︎時間：11:00～14:00
+    <div class="rail"><div class="card"><div class="ph lb-img" data-lz style="background-image:url(assets/img/evSub12.webp);background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#fff"></div><div class="cb"><h4>小学生以下限定イベント！<br>いちごのグッズを身に着けて来場しよう！</h4><div class="meta">◼︎時間：11:00～14:00
 ◼︎場所：アプローチデッキ ＪＡ全農とちぎブース</div><div class="ev-desc">当日、いちごグッズを身に着けて来場した小学生以下のお子様を対象とした「とちまるくんステッカーガチャガチャ」がJA全農とちぎブースに登場！<br>ガチャガチャから「いちごとちまるくん」のステッカーが出たら「あたり」。あたりが出たお子様には、栃木ＳＣサイン入りポストカードをプレゼントいたします！<br>ぜひ、いちごグッズを身に着けてご参加ください（どんなイチゴグッズでも大丈夫です！）。<br></div></div></div><div class="card"><div class="ph lb-img" data-lz style="background-image:url(assets/img/evSub15.webp);background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#fff"></div><div class="cb"><h4>明治安田ブース 「胸熱！パワーチャレンジ」開催！</h4><div class="meta">◼︎時間：11:00～14:00 
 ◼︎場所：アプローチデッキ　明治安田ブース</div><div class="ev-desc"><br>健康を応援する健活イベント、今回はパワーチャレンジ（握力測定）で、２つのチャレンジを用意しました。<br><br>（１）推しメンの背番号（1桁の数字）と握力の小数点第1位の数字が一致した場合、明治安田生命オリジナルグッズプレゼント！<br>（２）参加者から抽選で、選手サイン入りオリジナルグッズをプレゼント。なんと、当日参加者の合計握力量に応じ当選者数がアップ！</div></div></div><div class="card"><div class="ph lb-img" data-lz style="background-image:url(assets/img/evSub17.webp);background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#fff"></div><div class="cb"><h4>Supported by 株式会社斎藤<br>選手直送！サインボールプレゼント</h4><div class="meta">◼︎時間：試合開始約45分前（ウォーミングアップ開始前）</div><div class="ev-desc">ウォーミングアップに向かう選手たちが、スタンドの皆さまへ直筆サイン入りボールを投げ入れ、プレゼントいたします。<br>どの選手のボールが飛んでくるかは当日のお楽しみ！</div><a class="sp-link" href="https://www.tochigisc.jp/news/1886" target="_blank" rel="noopener">詳細はこちら ›</a></div></div><div class="card"><div class="ph lb-img" data-lz style="background-image:url(assets/img/evSub10.webp);background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#fff"></div><div class="cb"><h4>宇都宮短期大学附属高等学校 吹奏楽部 パフォーマンス</h4><div class="meta">◼︎時間：12:35～12:55／ハーフタイム
 ◼︎場所：メイン側ピッチレベル</div><div class="ev-desc">宇都宮短期大学附属高等学校の吹奏楽部が登場！<br>クリスマスソングなどの華やかな演奏で、試合前のスタジアムを盛り上げます。
-ご家族やご友人と一緒に、生演奏をお楽しみください！<br>※天候等により、内容が変更・中止となる場合がございます。</div></div></div><div class="card"><div class="ph lb-img" data-lz style="background-image:url(assets/img/evSub13.webp);background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#fff"></div><div class="cb"><h4>SCチアーズ&スクール生 クリスマス　スペシャルパフォーマンス🎄</h4><div class="meta">◼︎時間：<br>12:10〜12:35　スクール生<br>13:00〜13:05　チアーズ<br>ハーフタイム　チアーズ&スクール生<br>◼︎場所：ピッチレベル</div><div class="ev-desc">クリスマスの仮装をして、みなさまにパフォーマンスをお届けします🎁✨<br>ハーフタイム　チアーズ&スクール生<br><br>※時間は急遽変更となる場合がございます</div></div></div><div class="card"><div class="ph lb-img" data-lz style="background-image:url(assets/img/evSub16.webp);background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#fff"></div><div class="cb"><h4>「夢パス・青春パスサイン会」開催！</h4><div class="meta">◼︎時間：13:00～13:15<br>◼︎場所：Aゲートサイン会ブース</div><div class="ev-desc">夢パス・青春パス会員を対象とした「夢パス・青春パスサイン会（事前抽選制）」を実施いたします。<br>選手から直接サインをもらえる、ホームゲームならではの特別な機会です。<br>夢パス・青春パスをお持ちの皆さんのご参加をお待ちしています！</div><a class="sp-link" href="https://www.tochigisc.jp/news/1982" target="_blank" rel="noopener">詳細はこちら ›</a></div></div></div>
+ご家族やご友人と一緒に、生演奏をお楽しみください！<br>※天候等により、内容が変更・中止となる場合がございます。</div></div></div><div class="card"><div class="ph lb-img" data-lz style="background-image:url(assets/img/evSub13.webp);background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#fff"></div><div class="cb"><h4>SCチアーズ&スクール生 クリスマス<br>スペシャルパフォーマンス🎄</h4><div class="meta">◼︎時間：<br>12:10〜12:35　スクール生<br>13:00〜13:05　チアーズ<br>ハーフタイム　チアーズ&スクール生<br>◼︎場所：ピッチレベル</div><div class="ev-desc">クリスマスの仮装をして、みなさまにパフォーマンスをお届けします🎁✨<br>ハーフタイム　チアーズ&スクール生<br>※時間は急遽変更となる場合がございます</div></div></div><div class="card"><div class="ph lb-img" data-lz style="background-image:url(assets/img/evSub16.webp);background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#fff"></div><div class="cb"><h4>「夢パス・青春パスサイン会」開催！</h4><div class="meta"><b>※開催場所が通常と異なります。</b>
+◼︎時間：13:00～13:15<br>◼︎場所：アプローチデッキ サイン会ブース</div><div class="ev-desc">夢パス・青春パス会員を対象とした「夢パス・青春パスサイン会（事前抽選制）」を実施いたします。<br>選手から直接サインをもらえる、ホームゲームならではの特別な機会です。<br>夢パス・青春パスをお持ちの皆さんのご参加をお待ちしています！</div><a class="sp-link" href="https://www.tochigisc.jp/news/1982" target="_blank" rel="noopener">詳細はこちら ›</a></div></div></div>
   </section>
 
   <!-- グルメ -->
@@ -583,7 +619,7 @@ if(location.hostname.endsWith('github.io')){
     <div class="head"><span class="hicon"><svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 10v11"/><path d="M16 3c-1.5 0-2.5 2-2.5 4.5S14.5 12 16 12v9"/></svg></span><span class="disp">STADIUM GOURMET</span><h2><span class="mk">グルメ</span></h2><span class="subbrand">BISTRO TOCKEY</span></div>
     <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
     <div class="rail"><div class="card"><div class="ph lb-img" data-lz style="background-image:url(assets/img/goSub1.webp);background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#fff"></div><div class="cb"><h4>ロヒケイット（サーモンクリームスープ）</h4><div class="meta"><span class="shop">Season1</span><span class="price">¥550</span><span class="desc">世界30ヵ国を旅した店主が作るフィンランドのサーモンクリームスープ「ロヒケイット」をお楽しみ下さい。</span></div></div></div><div class="card"><div class="ph lb-img" data-lz style="background-image:url(assets/img/goSub2.webp);background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#fff"></div><div class="cb"><h4>ミネストローネ</h4><div class="meta"><span class="shop">Sports Cafe 92</span><span class="price">¥450</span><span class="desc">玉ねぎ、人参、きゃべつ、じゃがいも、ベーコンを自家製トマトソースで煮込みました！焼いたフランスパン付き！</span></div></div></div><div class="card"><div class="ph lb-img" data-lz style="background-image:url(assets/img/goSub3.webp);background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#fff"></div><div class="cb"><h4>カチャトーラ丼</h4><div class="meta"><span class="shop">ブラジル料理ダネイデ</span><span class="price">¥1,000</span><span class="desc">チキンと野菜をトマトでコトコト煮たあったか丼です♪</span></div></div></div><div class="card"><div class="ph lb-img" data-lz style="background-image:url(assets/img/goSub4.webp);background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#fff"></div><div class="cb"><h4>じゃがバター</h4><div class="meta"><span class="shop">日光・乙女チーズ</span><span class="price">¥550</span><span class="desc">ホクホクのじゃがいもに、とろけるコクと岩塩の旨み。明太子や熟成キムチも選べる、あったか贅沢じゃがバター</span></div></div></div></div>
-    
+    <div class="sec-news"><p class="sn-lead">当日のグルメ情報満載！</p><a href="https://tochigisc-official.github.io/homegame_lp/20261213/gourmet.html" target="_blank" rel="noopener">グルメ情報をもっと見る <span class="arw">›</span></a></div>
   </section>
 
 
@@ -646,7 +682,7 @@ if(location.hostname.endsWith('github.io')){
       <div class="alinks"><a href="https://www.jleague-ticket.jp/club/ts/" target="_blank" rel="noopener">北駐車場を予約する ›</a><a href="https://www.akippa.com/tochigisc/" target="_blank" rel="noopener">akippaで予約する ›</a></div>
     </div>
     <div class="access-panel" data-panel="shuttle" hidden>
-      <ul class="apts"><li><b>往路</b>：JR雀宮駅 東口のりば → スタジアム（約10分）</li><li><b>復路</b>：スタジアム バスベイ乗り場（アプローチデッキ南側）→ 雀宮駅</li><li><b>運賃</b>：往復500円／片道300円（高校生以下無料・学生証提示）</li></ul>
+      <ul class="apts"><li><b>往路</b>：JR雀宮駅 東口のりば → 南第二駐車場</li><li><b>復路</b>：スタジアム 南第二駐車場バス乗り場 → JR雀宮駅</li><li><b>運賃</b>：往復500円／片道300円（高校生以下無料・学生証提示）</li></ul>
       <div class="shuttle-time"><div class="stl">発車時刻 <span class="var">※乗車状況により5分程度前後します</span></div><div class="strow"><span>往路</span><b>11:00 / 11:20 / 11:40 / 12:00 / 12:20 / 12:40 / 13:00 / 13:20 / 13:40 /14:00（最終）</b></div><div class="strow"><span>復路</span><b>16:00 / 16:10 / 16:20 / 16:30 / 16:40 / 16:50 / 17:00 / 17:15 / 17:30（最終）</b></div></div>
       <ul class="apts"><li>乗車券は雀宮駅東口のりばで購入（観戦チケットをご提示ください）</li><li>Suica・PASMO・バスカードは利用できません（お支払いは現金のみです）</li><li>乗車券は当日限り有効／観戦目的の方のみご利用いただけます</li></ul>
       
@@ -679,7 +715,7 @@ if(location.hostname.endsWith('github.io')){
     <div class="head"><span class="hicon"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span><span class="disp">GOODS</span><h2><span class="mk">グッズ</span></h2></div>
     <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
         <div class="rail"><div class="card"><div class="ph lb-img" data-lz style="background-image:url(assets/img/gdSub5.webp);background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#fff"></div><div class="cb"><span class="tag y">NEW</span><h4>UKボアブランケット</h4><div class="meta"><span class="shop"></span><span class="price">¥13,860</span><span class="desc">英国製フットボールマフラーと同じファクトリーで製作した、大判サイズのニット・ボアブランケット。 表面には、英国製フットボールマフラーと同じニットジャガード生地を使用し、栃木SCオリジナルデザインを施しました。サイズ 約1,400×900mm</span></div></div></div><div class="card"><div class="ph lb-img" data-lz style="background-image:url(assets/img/gdSub6.webp);background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#fff"></div><div class="cb"><h4>2026/27ユニフォームTシャツ</h4><div class="meta"><span class="shop"></span><span class="price">¥7,480</span><span class="desc">毎シーズン人気のユニフォームTシャツは、2026/27シーズンのユニフォームデザインを再現した、レプリカユニフォームより手軽に着用できるTシャツ。110、130、150センチは6,380円</span></div></div></div><div class="card"><div class="ph lb-img" data-lz style="background-image:url(assets/img/gdSub7.webp);background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#fff"></div><div class="cb"><h4>ユニフォーム型ラバーキーホルダー</h4><div class="meta"><span class="shop"></span><span class="price">¥660</span><span class="desc">2026/27シーズンのユニフォームデザインが両面にプリントされたラバーキーホルダー。</span></div></div></div><div class="card"><div class="ph lb-img" data-lz style="background-image:url(assets/img/gdSub8.webp);background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#fff"></div><div class="cb"><h4>クリスマスアクリルスタンド</h4><div class="meta"><span class="shop">ガチャ(ランダム)</span><span class="price">¥400</span><span class="desc">サンタやトナカイに扮した選手たちを、スノードーム風のデザインに仕上げたアクリルスタンドです。クリスマスシーズン限定の特別なグッズです。 ※中身は選べません</span></div></div></div></div>
-    
+    <div class="sec-news"><p class="sn-lead">新商品続々登場！</p><a href="https://tochigisc-official.github.io/homegame_lp/20261213/goods.html" target="_blank" rel="noopener">グッズ情報をもっと見る <span class="arw">›</span></a></div>
 
     </section>
 
