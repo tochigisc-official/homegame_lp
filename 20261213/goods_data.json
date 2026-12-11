@@ -69,19 +69,19 @@
    },
    "images": [
     {
-     "src": "assets/img/goods/g1213_02_6.webp",
+     "src": "assets/img/goods/g1213_02.webp",
+     "role": "main"
+    },
+    {
+     "src": "assets/img/goods/g1213_02_2.webp",
      "role": "detail"
     },
     {
-     "src": "assets/img/goods/g1213_02_5.webp",
+     "src": "assets/img/goods/g1213_02_3.webp",
      "role": "detail"
     },
     {
-     "src": "assets/img/goods/g1213_02_7.webp",
-     "role": "detail"
-    },
-    {
-     "src": "assets/img/goods/g1213_02_8.webp",
+     "src": "assets/img/goods/g1213_02_4.webp",
      "role": "detail"
     }
    ]
@@ -124,12 +124,12 @@
    },
    "images": [
     {
-     "src": "assets/img/goods/g1213_04.webp",
-     "role": "main"
-    },
-    {
      "src": "assets/img/goods/g1213_04_2.webp",
      "role": "detail"
+    },
+    {
+     "src": "assets/img/goods/g1213_04.webp",
+     "role": "main"
     }
    ]
   },
@@ -137,7 +137,7 @@
    "id": "g1213_05",
    "name": "monmiya×栃木SC コラボ温泉タオル",
    "price": 880,
-   "desc": "monmiya×栃木SC コラボ企画アイテムが発売に！今回は温泉、サウナ好きな3選手(矢野、柳、五十嵐)のオリジナルイラスト入りのデザインの温泉タオル。",
+   "desc": "monmiya×栃木SC コラボ企画アイテムが発売に！今回は温泉、サウナ好きな3選手(矢野、柳、五十嵐)のオリジナルイラスト入りのデザインの温泉タオル。他の店舗に先駆けてホームゲームグッズ売店にて先行販売です。",
    "spec": {
     "material": "綿100％",
     "size": "約330×900mm"
@@ -175,57 +175,7 @@
    ]
   },
   {
-   "id": "towelmuffler_",
-   "name": "栃木SC ピカチュウ タオルマフラー",
-   "price": 2500,
-   "desc": "栃木SC×ピカチュウのコラボタオルマフラー！",
-   "spec": {
-    "material": "綿100％",
-    "size": "約 横110cm×縦20cm"
-   },
-   "images": [
-    {
-     "src": "assets/img/goods/towelmuffler_.webp",
-     "role": "main"
-    }
-   ]
-  },
-  {
-   "id": "g1213_08",
-   "name": "栃木SC ピカチュウ キーホルダー",
-   "price": 1100,
-   "desc": "栃木SC×ピカチュウのコラボキーホルダー！",
-   "spec": {
-    "material": "アクリル",
-    "size": "75×81ｍｍ"
-   },
-   "images": [
-    {
-     "src": "assets/img/goods/g1213_08.webp",
-     "role": "main"
-    }
-   ],
-   "hero": true
-  },
-  {
-   "id": "acryl_keyholder",
-   "name": "栃木SC 相棒ポケモン（ゴウカザル）アクリルキーホルダー",
-   "price": 1100,
-   "desc": "栃木SC×ゴウカザルのコラボタオルマフラー！",
-   "spec": {
-    "material": "アクリル",
-    "size": "75×81ｍｍ"
-   },
-   "images": [
-    {
-     "src": "assets/img/goods/acryl_keyholder.webp",
-     "role": "main"
-    }
-   ],
-   "hero": true
-  },
-  {
-   "id": "g1213_10",
+   "id": "g1213_07",
    "name": "ユニフォーム型ラバーキーホルダー",
    "price": 660,
    "desc": "2026/27シーズンのユニフォームデザインが両面にプリントされたラバーキーホルダー。",
@@ -235,17 +185,17 @@
    },
    "images": [
     {
-     "src": "assets/img/goods/g1213_10.webp",
+     "src": "assets/img/goods/g1213_07.webp",
      "role": "main"
     },
     {
-     "src": "assets/img/goods/g1213_10_2.webp",
+     "src": "assets/img/goods/g1213_07_2.webp",
      "role": "detail"
     }
    ]
   },
   {
-   "id": "g1213_11",
+   "id": "g1213_08",
    "name": "クリスマスアクリルスタンド",
    "price": 400,
    "gacha": true,
@@ -255,11 +205,11 @@
    },
    "images": [
     {
-     "src": "assets/img/goods/g1213_11.webp",
+     "src": "assets/img/goods/g1213_08.webp",
      "role": "main"
     },
     {
-     "src": "assets/img/goods/g1213_11_2.webp",
+     "src": "assets/img/goods/g1213_08_2.webp",
      "role": "detail"
     }
    ],
@@ -287,7 +237,7 @@
    ]
   },
   {
-   "id": "g1213_13",
+   "id": "g1213_10",
    "name": "タテショルダーバッグ",
    "price": 3960,
    "desc": "発売する度に完売してしまう人気のタテショルダーバッグのNEWバージョン。500㎖ペットボトルが2本入る容量で使い勝手の良いタテ型ショルダーバッグです。",
@@ -296,17 +246,17 @@
    },
    "images": [
     {
-     "src": "assets/img/goods/g1213_13.webp",
+     "src": "assets/img/goods/g1213_10.webp",
      "role": "main"
     },
     {
-     "src": "assets/img/goods/g1213_13_2.webp",
+     "src": "assets/img/goods/g1213_10_2.webp",
      "role": "detail"
     }
    ]
   },
   {
-   "id": "g1213_14",
+   "id": "g1213_11",
    "name": "ネーム＆ナンバーキーホルダー",
    "price": 400,
    "allPlayers": true,
@@ -317,13 +267,13 @@
    },
    "images": [
     {
-     "src": "assets/img/goods/g1213_14.webp",
+     "src": "assets/img/goods/g1213_11.webp",
      "role": "main"
     }
    ]
   },
   {
-   "id": "g1213_15",
+   "id": "g1213_12",
    "name": "ATHLETA×栃木SC マルチボックス",
    "price": 3850,
    "desc": "折りためる省スペースの蓋付きマルチBOX。持ち手もあるのでカゴとして使用したり、重ねて収納も可能です。お部屋で収納ボックスとして、外ではアウトドアやレジャーなど様々なシーンで活躍する！折り畳みコンテナBOXです。",
@@ -333,18 +283,18 @@
    },
    "images": [
     {
-     "src": "assets/img/goods/g1213_15.webp",
+     "src": "assets/img/goods/g1213_12.webp",
      "role": "main"
     },
     {
-     "src": "assets/img/goods/g1213_15_2.webp",
+     "src": "assets/img/goods/g1213_12_2.webp",
      "role": "detail"
     }
    ]
   },
   {
    "id": "portugal_muffler",
-   "name": "ポルトガル製リーガマフラー",
+   "name": "ポルトガル製ストレッチマフラー",
    "price": 4070,
    "desc": "ポルトガルで生まれスペインで育った”ラテンテイスト”のライトウェイトなジャガードマフラー。デザインから生産全て現地主導で行い、イベリア半島の空気感が漂う本格志向のマフラーです。ニットマフラーよりも薄手で軽い着け心地、情熱の国で多くのサポーターに愛用される理由の一つです。",
    "spec": {
@@ -384,6 +334,22 @@
    "images": [
     {
      "src": "assets/img/goods/bonfim_strap.webp",
+     "role": "main"
+    }
+   ]
+  },
+  {
+   "id": "towelmuffler",
+   "name": "タオルマフラー",
+   "price": 1925,
+   "desc": "応援の定番アイテムであるタオルマフラーのNEWデザイン！",
+   "spec": {
+    "material": "綿100％",
+    "size": "高さ200×幅1,100mm"
+   },
+   "images": [
+    {
+     "src": "assets/img/goods/towelmuffler.webp",
      "role": "main"
     }
    ]
@@ -481,8 +447,6 @@
   "label": "オフィシャルオンラインストア"
  },
  "_todo": [
-  "写真を流用：栃木SC 相棒ポケモン（ゴウカザル）アクリルキーホルダー（流用写真）",
-  "写真を流用：タオルマフラー（流用写真）",
   "写真を流用：オーセンティックユニフォーム（流用写真）"
  ]
 }
